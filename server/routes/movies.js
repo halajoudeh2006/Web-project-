@@ -7,8 +7,8 @@ const router = express.Router();
 const getCurrentUserId = (req) =>
   String(req.session?.userId || req.user?._id || req.user?.id || '');
 
-const isAdminUser = (req) =>
-  req.session?.role === 'admin' || req.user?.role === 'admin';
+const isMovieOwner = (movie, req) =>
+  Boolean(movie.owner) && movie.owner.toString() === getCurrentUserId(req);
 
 router.get('/', async (req, res) => {
   try {
@@ -51,11 +51,7 @@ router.put('/:id', requireAuth, async (req, res) => {
       return res.status(404).json({ message: 'Movie not found' });
     }
 
-    const userId = getCurrentUserId(req);
-    const isAdmin = isAdminUser(req);
-    const isOwner = movie.owner ? movie.owner.toString() === userId : isAdmin;
-
-    if (!isOwner && !isAdmin) {
+        if (!isMovieOwner(movie, req)) {
       return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
     }
 
@@ -77,11 +73,7 @@ router.delete('/:id', requireAuth, async (req, res) => {
       return res.status(404).json({ message: 'Movie not found' });
     }
 
-    const userId = getCurrentUserId(req);
-    const isAdmin = isAdminUser(req);
-    const isOwner = movie.owner ? movie.owner.toString() === userId : isAdmin;
-
-    if (!isOwner && !isAdmin) {
+        if (!isMovieOwner(movie, req)) {
       return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
     }
 
