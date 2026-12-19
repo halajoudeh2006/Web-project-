@@ -1,8 +1,14 @@
 import express from 'express';
 import Movie from '../models/Movie.js';
-import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { requireAuth } from '../models/middleware/auth.js';
 
 const router = express.Router();
+
+const getCurrentUserId = (req) =>
+  String(req.session?.userId || req.user?._id || req.user?.id || '');
+
+const isAdminUser = (req) =>
+  req.session?.role === 'admin' || req.user?.role === 'admin';
 
 router.get('/', async (req, res) => {
   try {
@@ -25,36 +31,61 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.post('/', requireAuth, requireAdmin, async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   try {
-    const movie = await Movie.create(req.body);
+    const { owner, ...safeBody } = req.body;
+    const movie = await Movie.create({
+      ...safeBody,
+      owner: getCurrentUserId(req),
+    });
     res.status(201).json(movie);
   } catch (err) {
     res.status(400).json({ message: 'Failed to create movie', error: err.message });
   }
 });
 
-router.put('/:id', requireAuth, requireAdmin, async (req, res) => {
+router.put('/:id', requireAuth, async (req, res) => {
   try {
-    const movie = await Movie.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const movie = await Movie.findById(req.params.id);
     if (!movie) {
       return res.status(404).json({ message: 'Movie not found' });
     }
-    res.json(movie);
+
+    const userId = getCurrentUserId(req);
+    const isAdmin = isAdminUser(req);
+    const isOwner = movie.owner ? movie.owner.toString() === userId : isAdmin;
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
+    }
+
+    const { owner, ...safeBody } = req.body;
+    const updated = await Movie.findByIdAndUpdate(req.params.id, safeBody, {
+      new: true,
+      runValidators: true,
+    });
+    res.json(updated);
   } catch (err) {
     res.status(400).json({ message: 'Failed to update movie', error: err.message });
   }
 });
 
-router.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
+router.delete('/:id', requireAuth, async (req, res) => {
   try {
-    const movie = await Movie.findByIdAndDelete(req.params.id);
+    const movie = await Movie.findById(req.params.id);
     if (!movie) {
       return res.status(404).json({ message: 'Movie not found' });
     }
+
+    const userId = getCurrentUserId(req);
+    const isAdmin = isAdminUser(req);
+    const isOwner = movie.owner ? movie.owner.toString() === userId : isAdmin;
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
+    }
+
+    await Movie.findByIdAndDelete(req.params.id);
     res.json({ message: 'Movie deleted' });
   } catch (err) {
     res.status(400).json({ message: 'Failed to delete movie', error: err.message });
