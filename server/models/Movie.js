@@ -30,8 +30,11 @@ const movieSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    default: null,
   },
-  { timestamps: true }
-);
+}, { timestamps: true });
 
 export default mongoose.model('Movie', movieSchema);
