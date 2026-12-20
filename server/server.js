@@ -17,8 +17,10 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
+  'https://movieverse-zqsw.onrender.com',
   'https://web-project-4yyi.onrender.com',
   'http://localhost:5173',
+  'http://localhost:3000',
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
@@ -26,14 +28,15 @@ app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
+        return callback(null, true);
       }
+      return callback(null, false);
     },
     credentials: true,
   })
 );
+
+
 
 app.use(express.json());
 
