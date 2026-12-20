@@ -6,6 +6,9 @@ import session from 'express-session';
 import MongoStore from 'connect-mongo';
 import authRoutes from './routes/auth.js';
 import movieRoutes from './routes/movies.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 
 dotenv.config();
 
@@ -62,6 +65,8 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log('Connected to MongoDB');
+    
+    
     app.listen(PORT, () => {
       console.log(`Server listening on http://localhost:${PORT}`);
     });
@@ -69,3 +74,14 @@ mongoose
   .catch((err) => {
     console.error('MongoDB connection error:', err.message);
   });
+
+  const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, '../dist')));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
+});
+
+
