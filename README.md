@@ -1,4 +1,4 @@
-# Movies Catalog App (Milestone 1)
+# Movies Catalog App 
 
 A full-stack MERN web application for browsing, searching, sorting and managing movies. Created for the Web Applications Programming and Engineering course.
 
