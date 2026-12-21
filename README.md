@@ -1,6 +1,6 @@
 # Movies Catalog App (Milestone 1)
 
-A React single-page application for browsing, searching, and sorting a collection of 30 movies. Created for the Web Applications Programming and Engineering course.
+A full-stack MERN web application for browsing, searching, sorting and managing movies. Created for the Web Applications Programming and Engineering course.
 
 ## Team Members
 * Raneen Attieh Mohammed Omar - ID: 2431788
@@ -12,7 +12,11 @@ A React single-page application for browsing, searching, and sorting a collectio
 - Search movies by title and sort them simultaneously.
 - Navigation between Home (Movies), Login, Register, and About pages.
 - Responsive design that works on both desktop and mobile screens.
-
+- Register, login and logout using sessions.
+- Logged-in users can add movies.
+- Only the owner can edit or delete a movie.
+- Movies are saved in a MongoDB database.
+  
 ## How to Run Locally
 
 1. Clone this repository:
