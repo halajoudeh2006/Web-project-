@@ -18,19 +18,39 @@ A full-stack MERN web application for browsing, searching, sorting and managing 
 - Movies are saved in a MongoDB database.
   
 ## How to Run Locally
-
 1. Clone this repository:
-   ```bash
-   git clone https://github.com/halajoudeh2006/Web-project.git
-   ```
+```
+git clone https://github.com/halajoudeh2006/Web-project-.git
+cd Web-project-
+```
+2. Create a `.env` file inside the `server` folder:
+```
+MONGO_URI=your_mongodb_connection_string
+SESSION_SECRET=your_secret
+CLIENT_URL=http://localhost:5173
+```
+3. Create a `.env` file inside the `client` folder:
+```
+VITE_API_URL=http://localhost:5000
+```
+4. Run the server:
+```
+cd server
+npm install
+npm start
+```
+5. Open a second terminal in the main folder and run the client:
+```
+cd client
+npm install
+npm run dev
+```
+6. Open `http://localhost:5173` in the browser.
 
-2. Go to the project directory and install dependencies:
-   ```bash
-   cd Web-project
-   npm install
-   ```
+## Environment Variables
+- Server: `MONGO_URI`, `SESSION_SECRET`, `CLIENT_URL`, `PORT` (optional), `NODE_ENV` (production only)
+- Client: `VITE_API_URL`
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Deployed URLs
+- Website: https://web-project-4yyi.onrender.com
+- API: https://movieverse-zqsw.onrender.com
