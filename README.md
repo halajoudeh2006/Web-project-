@@ -54,3 +54,8 @@ npm run dev
 ## Deployed URLs
 - Website: https://web-project-4yyi.onrender.com
 - API: https://movieverse-zqsw.onrender.com
+
+## Team Contributions
+- Raneen: CSS and responsive design (M1). Authentication, sessions and owner permissions on the server (M2).
+- Hala: base React code and Render deployment (M1). React and API integration, login/register forms, auth context and full-stack deployment (M2).
+- Raghad: Component styling (M1). Express API, MongoDB models, movie CRUD routes and initial Milestone 2 setup (M2).
