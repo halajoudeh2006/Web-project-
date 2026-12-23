@@ -38,7 +38,7 @@ nav .nav-user {
 /* Main Page */
 .page-container {
   padding: 20px;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: auto;
 }
 
@@ -64,7 +64,9 @@ input, select {
 }
 
 .movie-controls input {
-  width: 250px;
+  width: 100%;
+  max-width: 250px;
+  flex: 1 1 200px
 }
 
 /* Movies */
@@ -184,5 +186,15 @@ button:disabled {
 
   .movie-card p {
     font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
