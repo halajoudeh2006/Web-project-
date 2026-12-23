@@ -204,9 +204,9 @@ button:disabled {
 /* Desktop only — لا يؤثر على الجوال */
 @media (min-width: 769px) {
   .page-container {
-    max-width: 100%;
+    max-width: none;
     width: 100%;
-    margin: 0 auto;
+    margin: 0;
     padding: 24px 32px;
   }
 
@@ -216,11 +216,12 @@ button:disabled {
     flex-wrap: nowrap;
     align-items: center;
     gap: 12px;
+    width: 100%;
   }
 
   .movie-controls input {
     flex: 1 1 auto;
-    min-width: 180px;
+    min-width: 0;
     max-width: none;
     width: auto;
   }
