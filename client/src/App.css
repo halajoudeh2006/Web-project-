@@ -17,7 +17,6 @@ nav {
   padding: 18px 30px;
   flex-wrap: wrap;
   align-items: center;
-  width: 100%;
 }
 
 nav a {
@@ -38,10 +37,9 @@ nav .nav-user {
 
 /* Main Page */
 .page-container {
-  width: 100%;
-  max-width: 100%;
-  padding: 20px 32px;
-  margin: 0;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 h2 {
@@ -58,7 +56,16 @@ h2 {
   align-items: center;
 }
 
-input, select {
+.movie-controls input,
+.movie-controls select,
+.movie-controls button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+
+input,
+select {
   background-color: #1e1e1e;
   color: white;
   border: 1px solid #444;
@@ -67,17 +74,15 @@ input, select {
 }
 
 .movie-controls input {
-  width: 100%;
-  max-width: 320px;
-  flex: 1 1 220px;
+  width: 260px;
+  max-width: 100%;
 }
 
 /* Movies */
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 15px;
 }
 
 .movie-card {
@@ -101,7 +106,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 350px;
+  max-width: 380px;
 }
 
 .movie-form {
@@ -152,7 +157,7 @@ button:disabled {
   color: #81c784;
 }
 
-/* Tablet & Mobile */
+/* Mobile */
 @media (max-width: 600px) {
   nav {
     gap: 12px;
@@ -162,7 +167,6 @@ button:disabled {
   nav .nav-user {
     margin-left: 0;
     width: 100%;
-    flex-wrap: wrap;
   }
 
   .page-container {
@@ -175,13 +179,13 @@ button:disabled {
   }
 
   .movie-controls input,
-  .movie-controls select {
+  .movie-controls select,
+  .movie-controls button {
     width: 100%;
-    max-width: 100%;
   }
 
   .movies-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
@@ -197,23 +201,9 @@ button:disabled {
     font-size: 13px;
   }
 }
-/* Fix search input height & form width */
-.movie-controls input,
-.movie-controls select,
-.movie-controls button {
-  height: 42px;
-  min-height: 42px;
-  max-height: 42px;
-  box-sizing: border-box;
-}
 
-.movie-form,
-form {
-  max-width: 520px;
-  width: 100%;
-}
 @media (max-width: 420px) {
   .movies-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 }
