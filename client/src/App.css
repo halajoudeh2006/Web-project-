@@ -186,3 +186,40 @@ button:disabled {
     font-size: 13px;
   }
 }
+/* Full width */
+body #root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-inline: none;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Laptop */
+@media (min-width: 601px) {
+  .movie-form {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .movie-controls input {
+    flex: 1;
+  }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .movie-controls input {
+    flex: none;
+    width: 100%;
+  }
+
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
