@@ -1,6 +1,6 @@
 import express from 'express';
 import Movie from '../models/Movie.js';
-import { requireAuth } from '../models/middleware/auth.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -27,7 +27,8 @@ router.get('/:id', async (req, res) => {
     }
     res.json(movie);
   } catch (err) {
-    res.status(400).json({ message: 'Invalid movie ID' });
+    const status = err.name === 'CastError' ? 400 : 500;
+    res.status(status).json({ message: 'Invalid movie ID' });
   }
 });
 
@@ -40,7 +41,8 @@ router.post('/', requireAuth, async (req, res) => {
     });
     res.status(201).json(movie);
   } catch (err) {
-    res.status(400).json({ message: 'Failed to create movie', error: err.message });
+    const status = err.name === 'ValidationError' ? 400 : 500;
+    res.status(status).json({ message: 'Failed to create movie', error: err.message });
   }
 });
 
@@ -51,7 +53,7 @@ router.put('/:id', requireAuth, async (req, res) => {
       return res.status(404).json({ message: 'Movie not found' });
     }
 
-        if (!isMovieOwner(movie, req)) {
+    if (!isMovieOwner(movie, req)) {
       return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
     }
 
@@ -62,7 +64,9 @@ router.put('/:id', requireAuth, async (req, res) => {
     });
     res.json(updated);
   } catch (err) {
-    res.status(400).json({ message: 'Failed to update movie', error: err.message });
+    const status =
+      err.name === 'ValidationError' || err.name === 'CastError' ? 400 : 500;
+    res.status(status).json({ message: 'Failed to update movie', error: err.message });
   }
 });
 
@@ -73,14 +77,15 @@ router.delete('/:id', requireAuth, async (req, res) => {
       return res.status(404).json({ message: 'Movie not found' });
     }
 
-        if (!isMovieOwner(movie, req)) {
+    if (!isMovieOwner(movie, req)) {
       return res.status(403).json({ message: 'Forbidden: you do not own this movie' });
     }
 
     await Movie.findByIdAndDelete(req.params.id);
     res.json({ message: 'Movie deleted' });
   } catch (err) {
-    res.status(400).json({ message: 'Failed to delete movie', error: err.message });
+    const status = err.name === 'CastError' ? 400 : 500;
+    res.status(status).json({ message: 'Failed to delete movie', error: err.message });
   }
 });
 
