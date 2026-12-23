@@ -45,32 +45,53 @@ export default function MovieForm({ initial, onSubmit, onCancel, submitLabel }) 
 
   return (
     <form className="movie-form" onSubmit={handleSubmit}>
+      <label htmlFor="movie-title">Title</label>
+      <input
+        id="movie-title"
+        name="title"
+        placeholder="Title"
+        value={values.title}
+        onChange={handleChange}
+      />
+
+      <label htmlFor="movie-category">Category</label>
+      <input
+        id="movie-category"
+        name="category"
+        placeholder="Category"
+        value={values.category}
+        onChange={handleChange}
+      />
+
+      <label htmlFor="movie-rating">Rating</label>
+      <input
+        id="movie-rating"
+        name="rating"
+        type="number"
+        step="0.1"
+        min="0"
+        max="10"
+        placeholder="Rating (0-10)"
+        value={values.rating}
+        onChange={handleChange}
+      />
+
       <label htmlFor="movie-year">Year</label>
-  <input
-    id="movie-year"
-    name="year"
-    type="number"
-    placeholder="Year"
-    value={values.year}
-    onChange={handleChange}
-  />
+      <input
+        id="movie-year"
+        name="year"
+        type="number"
+        placeholder="Year"
+        value={values.year}
+        onChange={handleChange}
+      />
 
-  {error && <p className="error-message">{error}</p>}
-
-  <button type="submit" disabled={saving}>
-    {saving ? "Saving..." : submitLabel}
-  </button>
-
-  {onCancel && (
-    <button type="button" className="btn-secondary" onClick={onCancel}>
-      Cancel
-    </button>
-  )}
-</form>
+      {error && <p className="error-message">{error}</p>}
 
       <button type="submit" disabled={saving}>
         {saving ? "Saving..." : submitLabel}
       </button>
+
       {onCancel && (
         <button type="button" className="btn-secondary" onClick={onCancel}>
           Cancel
