@@ -105,6 +105,16 @@ export default function MainPage() {
           <option value="title">Sort by Title</option>
           <option value="rating">Sort by Highest Rating</option>
         </select>
+        <button
+  type="button"
+  onClick={() => {
+    setSearch("");
+    setSortBy("title");
+  }}
+  className="reset-btn"
+>
+  Reset
+</button>
       </div>
 
       {loading && <p className="status-message">Loading movies...</p>}
