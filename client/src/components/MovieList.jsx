@@ -3,7 +3,7 @@ import { isOwner, movieId } from "../utils";
 
 export default function MovieList({ movies, user, onEdit, onDelete }) {
   if (!movies || movies.length === 0) {
-    return <p className="status-message">No movies to display.</p>;
+    return null;
   }
 
   return (
