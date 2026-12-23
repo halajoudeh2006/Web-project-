@@ -41,9 +41,12 @@ export default function RegisterPage() {
       <h2>Registration Page</h2>
 
       <form onSubmit={handleSubmit}>
-        <input name="name" type="text" placeholder="Full Name" value={form.name} onChange={handleChange} />
-        <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
-        <input name="password" type="password" placeholder="Password (min 6 characters)" value={form.password} onChange={handleChange} />
+        <label htmlFor="name">Full Name</label>
+        <input id="name" name="name" type="text" placeholder="Full Name" value={form.name} onChange={handleChange} />
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
+        <label htmlFor="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password (min 6 characters)" value={form.password} onChange={handleChange} />
         {error && <p className="error-message">{error}</p>}
         <button type="submit" disabled={submitting}>
           {submitting ? "Creating account..." : "Register"}
