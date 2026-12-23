@@ -19,6 +19,7 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'https://movieverse-zqsw.onrender.com',
   'https://web-project-4yyi.onrender.com',
+  'https://web-project-movieverse.onrender.com',
   'http://localhost:5173',
   'http://localhost:3000',
   process.env.CLIENT_URL,
