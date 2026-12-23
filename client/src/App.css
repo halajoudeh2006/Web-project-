@@ -301,3 +301,9 @@ body #root { width: 100%; max-width: 100%; margin: 0; border-inline: none; }
     margin: 0;
   }
 }
+/* Center Login and Register forms */
+form:not(.movie-form) {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+}
