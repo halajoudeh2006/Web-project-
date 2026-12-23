@@ -197,7 +197,21 @@ button:disabled {
     font-size: 13px;
   }
 }
+/* Fix search input height & form width */
+.movie-controls input,
+.movie-controls select,
+.movie-controls button {
+  height: 42px;
+  min-height: 42px;
+  max-height: 42px;
+  box-sizing: border-box;
+}
 
+.movie-form,
+form {
+  max-width: 520px;
+  width: 100%;
+}
 @media (max-width: 420px) {
   .movies-grid {
     grid-template-columns: minmax(0, 1fr);
