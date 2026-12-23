@@ -7,6 +7,12 @@ A full-stack MERN web application for browsing, searching, sorting and managing 
 * Hala Burhan Mohammad Joudeh - ID: 2431645
 * Raghad Ziad Abu-Shuaib - ID: 2433627
 
+  ## Technologies Used
+- **Frontend:** React (Vite), JavaScript, CSS
+- **Backend:** Node.js, Express.js, Express sessions
+- **Database:** MongoDB, Mongoose
+- **Deployment:** Render (Static Site & Web Service)
+
 ## Features
 - View a list of 30 movies with their category, rating, and release year.
 - Search movies by title and sort them simultaneously.
