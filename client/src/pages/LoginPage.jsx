@@ -39,8 +39,10 @@ export default function LoginPage() {
       )}
 
       <form onSubmit={handleSubmit}>
-        <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
-        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
+        <label htmlFor="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
         {error && <p className="error-message">{error}</p>}
         <button type="submit" disabled={submitting}>
           {submitting ? "Logging in..." : "Login"}
