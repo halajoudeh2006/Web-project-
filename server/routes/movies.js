@@ -1,6 +1,6 @@
 import express from 'express';
 import Movie from '../models/Movie.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth } from '../models/middleware/auth.js';
 
 const router = express.Router();
 
