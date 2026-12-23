@@ -204,7 +204,8 @@ button:disabled {
 /* Desktop only — لا يؤثر على الجوال */
 @media (min-width: 769px) {
   .page-container {
-    max-width: 1400px;
+    max-width: 100%;
+    width: 100%;
     margin: 0 auto;
     padding: 24px 32px;
   }
