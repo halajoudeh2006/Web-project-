@@ -201,7 +201,45 @@ button:disabled {
     font-size: 13px;
   }
 }
+/* Desktop only — لا يؤثر على الجوال */
+@media (min-width: 769px) {
+  .page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 32px;
+  }
 
+  .movie-controls {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .movie-controls input {
+    flex: 1 1 260px;
+    max-width: 360px;
+    width: auto;
+  }
+
+  .movie-controls select,
+  .movie-controls button {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .movie-form,
+  form {
+    max-width: 460px;
+    width: 100%;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+  }
+}
 @media (max-width: 420px) {
   .movies-grid {
     grid-template-columns: 1fr;
