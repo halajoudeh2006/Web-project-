@@ -213,14 +213,15 @@ button:disabled {
   .movie-controls {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 12px;
   }
 
   .movie-controls input {
-    flex: 1 1 260px;
-    max-width: 360px;
+    flex: 1 1 auto;
+    min-width: 180px;
+    max-width: none;
     width: auto;
   }
 
@@ -228,6 +229,7 @@ button:disabled {
   .movie-controls button {
     width: auto;
     flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .movie-form,
@@ -237,6 +239,7 @@ button:disabled {
   }
 
   .movies-grid {
+    width: 100%;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 18px;
   }
