@@ -262,3 +262,13 @@ body #root { width: 100%; max-width: 100%; margin: 0; border-inline: none; }
   .movie-controls input { flex: none; width: 100%; }
   .movies-grid { grid-template-columns: 1fr; }
 }
+.movie-form {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  column-gap: 14px;
+}
+
+.movie-form > * { grid-column: 1 / -1; }
+.movie-form > label { grid-column: 1; margin: 0; text-align: left; }
+.movie-form > input { grid-column: 2; width: 100%; min-width: 0; }
