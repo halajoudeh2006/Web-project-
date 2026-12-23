@@ -3,6 +3,7 @@ import { createMovie, deleteMovie, getMovies, updateMovie } from "../api";
 import { useAuth } from "../context/AuthContext";
 import MovieForm from "../components/MovieForm";
 import MovieList from "../components/MovieList";
+import Filters from "../components/Filters";
 import { movieId } from "../utils";
 
 export default function MainPage() {
@@ -94,28 +95,16 @@ export default function MainPage() {
 
       {status && <p className="success-message">{status}</p>}
 
-      <div className="movie-controls">
-        <input
-          type="text"
-          placeholder="Search movies..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="title">Sort by Title</option>
-          <option value="rating">Sort by Highest Rating</option>
-        </select>
-        <button
-  type="button"
-  onClick={() => {
-    setSearch("");
-    setSortBy("title");
-  }}
-  className="reset-btn"
->
-  Reset
-</button>
-      </div>
+      <Filters
+        search={search}
+        sortBy={sortBy}
+        onSearchChange={setSearch}
+        onSortChange={setSortBy}
+        onReset={() => {
+          setSearch("");
+          setSortBy("title");
+        }}
+      />
 
       {loading && <p className="status-message">Loading movies...</p>}
       {error && <p className="error-message">{error}</p>}
